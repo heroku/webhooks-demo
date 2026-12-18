@@ -68,8 +68,13 @@ RSpec.configure do |config|
     DatabaseCleaner.start
   end
 
+  config.before(:each, type: :request) do
+    host! 'foobar.herokuapp.com'
+  end
+
   config.after(:each) do
     Excon.stubs.clear
+    EventList.events.clear
     DatabaseCleaner.clean
   end
 

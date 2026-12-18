@@ -16,7 +16,10 @@ RSpec.describe "Webhooks", type: :request do
     payload = { "foo" => "bar" }
     post webhooks_url, as: :json, params: payload, headers: signature_header(payload)
     expect(response).to have_http_status(:success)
-    expect(payload).to eq(Event.last.payload)
+
+    login
+    get events_path, as: :json
+    expect(response.parsed_body).to eq([payload])
   end
 
   def signature_header(payload, secret = ENV['WEBHOOK_SECRET'])
