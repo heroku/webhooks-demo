@@ -6,6 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PGHOST: localhost
+      DATABASE_URL: postgres://webhooks-demo@localhost/webhooks-consumer-demo-test
       RAILS_ENV: test
     services:
       postgres:
