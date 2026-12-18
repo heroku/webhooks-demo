@@ -5,12 +5,12 @@ git_source(:github) do |repo_name|
   "https://github.com/#{repo_name}.git"
 end
 
-gem 'rails', '~> 7.0.3.1'
+gem 'rails', '~> 8.1.4'
 gem 'sprockets-rails'
 
-gem 'pg', '~> 1.4.1'
+gem 'pg', '~> 1.7'
 gem 'sqlite3'
-gem 'puma', '~> 5.6.4'
+gem 'puma', '~> 8.2'
 gem 'multi_json'
 gem 'uglifier'
 gem 'jquery-rails', '>= 4.3.5'
@@ -32,4 +32,4 @@ group :development, :test do
   gem "database_cleaner"
 end
 
-ruby "3.1.2"
+ruby "4.0.10"
